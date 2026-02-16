@@ -311,6 +311,7 @@ mod redundant_slicing;
 mod redundant_static_lifetimes;
 mod redundant_test_prefix;
 mod redundant_type_annotations;
+mod ref_as_future;
 mod ref_option_ref;
 mod ref_patterns;
 mod reference;
@@ -862,6 +863,7 @@ pub fn register_lint_passes(store: &mut rustc_lint::LintStore, conf: &'static Co
         Box::new(move |tcx| Box::new(duration_suboptimal_units::DurationSuboptimalUnits::new(tcx, conf))),
         Box::new(move |_| Box::new(manual_take::ManualTake::new(conf))),
         Box::new(|_| Box::new(manual_checked_ops::ManualCheckedOps)),
+        Box::new(|_| Box::new(ref_as_future::RefAsFuture)),
         // add late passes here, used by `cargo dev new_lint`
     ];
     store.late_passes.extend(late_lints);
