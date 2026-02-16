@@ -1,0 +1,75 @@
+error: `Pin<&mut _>` used as a `Future`
+  --> tests/ui/ref_as_future.rs:18:18
+   |
+LL |     takes_future(p);
+   |                  ^
+   |
+   = note: `-D clippy::ref-as-future` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::ref_as_future)]`
+
+error: `Pin<&mut _>` used as a `Future`
+  --> tests/ui/ref_as_future.rs:23:23
+   |
+LL |     takes_two_futures(p1, p2);
+   |                       ^^
+
+error: `Pin<&mut _>` used as a `Future`
+  --> tests/ui/ref_as_future.rs:23:27
+   |
+LL |     takes_two_futures(p1, p2);
+   |                           ^^
+
+error: `&mut _` used as a `Future`
+  --> tests/ui/ref_as_future.rs:32:18
+   |
+LL |     takes_future(&mut std::future::ready(()));
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `&mut _` used as a `Future`
+  --> tests/ui/ref_as_future.rs:35:23
+   |
+LL |     takes_two_futures(&mut std::future::ready(1), &mut std::future::ready(2));
+   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `&mut _` used as a `Future`
+  --> tests/ui/ref_as_future.rs:35:51
+   |
+LL |     takes_two_futures(&mut std::future::ready(1), &mut std::future::ready(2));
+   |                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `Pin<&mut _>` used as a `Future`
+  --> tests/ui/ref_as_future.rs:40:23
+   |
+LL |     takes_into_future(p);
+   |                       ^
+
+error: `&mut _` used as a `Future`
+  --> tests/ui/ref_as_future.rs:43:23
+   |
+LL |     takes_into_future(&mut std::future::ready(()));
+   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `Pin<&mut _>` used as a `Future`
+  --> tests/ui/ref_as_future.rs:50:9
+   |
+LL | /         tokio::select! {
+LL | |
+LL | |             _ = p1 => {},
+LL | |         }
+   | |_________^
+   |
+   = note: this error originates in the macro `$crate::count_field` which comes from the expansion of the macro `tokio::select` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: `&mut _` used as a `Future`
+  --> tests/ui/ref_as_future.rs:56:9
+   |
+LL | /         tokio::select! {
+LL | |
+LL | |             _ = &mut p2 => {},
+LL | |         }
+   | |_________^
+   |
+   = note: this error originates in the macro `$crate::count_field` which comes from the expansion of the macro `tokio::select` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: aborting due to 10 previous errors
+
